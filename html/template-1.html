@@ -1,0 +1,365 @@
+{{define "index"}}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<link rel="icon" href="/static/images/slz-logo.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{.Site.MetaTitle}}</title>
+  {{template "index-head-assets" .}}
+</head>
+
+<body class="bg-[#f8f8f5] text-gray-800 antialiased">
+  {{template "preview-toolbar" .}}
+  <header class="sticky top-0 z-50 border-b border-black/5 bg-white/90 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-8">
+      <a href="#top" class="flex items-center gap-3 text-lg font-bold tracking-[0.04em] text-[#223348] md:text-xl">
+        {{if .Site.LogoURL}}
+        <img src="{{.Site.LogoURL}}" alt="{{.Site.SiteName}}" class="h-10 w-auto object-contain">
+        {{end}}
+        <span>{{.Site.SiteName}}</span>
+      </a>
+      <nav class="hidden items-center gap-8 text-sm font-medium text-[#4c596c] md:flex">
+        <a href="#top" class="transition hover:text-[#1f7ca8]">ホーム</a>
+        <a href="#service" class="transition hover:text-[#1f7ca8]">事業内容</a>
+        <a href="#company" class="transition hover:text-[#1f7ca8]">会社情報</a>
+        <a href="#contact" class="transition hover:text-[#1f7ca8]">お問い合わせ</a>
+      </nav>
+      <button type="button" id="nav-toggle" class="rounded-full border border-[#d7dfeb] p-2 text-[#223348] md:hidden" aria-label="メニュー">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+    <div id="mobile-nav" class="hidden border-t border-[#e5ebf3] bg-white md:hidden">
+      <nav class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 text-sm font-medium text-[#4c596c]">
+        <a href="#top" class="rounded-lg px-2 py-2 transition hover:bg-[#f3f7fb]">ホーム</a>
+        <a href="#service" class="rounded-lg px-2 py-2 transition hover:bg-[#f3f7fb]">事業内容</a>
+        <a href="#company" class="rounded-lg px-2 py-2 transition hover:bg-[#f3f7fb]">会社情報</a>
+        <a href="#contact" class="rounded-lg px-2 py-2 transition hover:bg-[#f3f7fb]">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="relative overflow-hidden bg-[linear-gradient(135deg,#0f2f24_0%,#174331_42%,#26664a_100%)]">
+      {{if .Site.HeroBackgroundURL}}
+      <img src="{{.Site.HeroBackgroundURL}}" alt="" class="absolute inset-0 h-full w-full object-cover">
+      <div class="absolute inset-0 bg-black/50"></div>
+      {{end}}
+      <div class="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_20%_20%,rgba(117,224,179,0.24),transparent_26%),radial-gradient(circle_at_85%_15%,rgba(93,185,233,0.28),transparent_22%),linear-gradient(0deg,rgba(255,255,255,0.06),rgba(255,255,255,0.06))]"></div>
+      <div class="absolute inset-y-0 right-0 hidden w-[42%] bg-[linear-gradient(180deg,rgba(255,255,255,0.15),rgba(255,255,255,0))] lg:block"></div>
+      <div class="relative mx-auto grid min-h-[72vh] max-w-7xl items-center gap-12 px-4 py-16 md:px-8 md:py-24 lg:grid-cols-[minmax(0,1fr)_24rem]">
+        <div class="smooth-fade">
+          <p class="mb-5 text-sm font-semibold tracking-[0.35em] text-white/75">{{.Site.HeroSubtitle}}</p>
+          <h1 class="mb-8 text-4xl font-bold leading-tight text-white md:text-6xl">
+            <span class="whitespace-pre-line">{{.Site.HeroTitle}}</span>
+          </h1>
+          <p class="max-w-2xl text-base leading-8 text-white [text-shadow:0_2px_6px_rgba(0,0,0,0.8)] md:text-lg">
+            {{.Site.MetaDescription}}
+          </p>
+          <div class="mt-10 flex flex-wrap items-center gap-4">
+            <a href="#contact" class="inline-flex items-center justify-center rounded-full bg-white px-8 py-3 text-sm font-semibold tracking-[0.2em] text-[#184633] shadow-lg transition hover:bg-[#f0f7f3]">
+              {{.Site.ContactButtonText}}
+            </a>
+            <a href="#service" class="inline-flex items-center gap-3 text-sm font-semibold tracking-[0.2em] text-white/80 transition hover:text-white">
+              事業を見る
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/30">
+                <i class="fa fa-long-arrow-right"></i>
+              </span>
+            </a>
+          </div>
+        </div>
+        <aside class="smooth-fade floating gradient-border rounded-[1.75rem] glass-card p-6 text-white">
+          <div class="mb-5 text-sm tracking-[0.25em] text-white/65">COMPANY SNAPSHOT</div>
+          <div class="space-y-4">
+            <div class="rounded-2xl border border-white/10 bg-white/8 p-4">
+              <div class="text-xs tracking-[0.25em] text-white/55">会社名</div>
+              <div class="mt-2 text-xl font-semibold">{{.Company.CompanyName}}</div>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/8 p-4">
+              <div class="text-xs tracking-[0.25em] text-white/55">所在地</div>
+              <div class="mt-2 text-sm leading-7 text-white/85">〒{{.Company.PostalCode}} {{.Company.Address}}</div>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+              <div class="rounded-2xl border border-white/10 bg-white/8 p-4">
+                <div class="text-xs tracking-[0.25em] text-white/55">TEL</div>
+                <div class="mt-2 text-base font-semibold">{{.Company.Phone}}</div>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/8 p-4">
+                <div class="text-xs tracking-[0.25em] text-white/55">営業時間</div>
+                <div class="mt-2 text-base font-semibold">{{.Company.BusinessHours}}</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    {{if .Site.ShowCompanyStats}}
+    <section class="relative z-10 -mt-10 pb-8 md:-mt-12 md:pb-12">
+      <div class="mx-auto grid max-w-7xl gap-4 px-4 md:grid-cols-3 md:px-8">
+        <article class="smooth-fade rounded-2xl border border-[#dbe6ee] bg-white p-6 shadow-[0_14px_40px_rgba(26,61,95,0.08)]">
+          <div class="text-xs font-semibold tracking-[0.3em] text-[#1f7ca8]">EXPERIENCE</div>
+          <p class="mt-3 text-3xl font-bold text-[#223348]">{{.Company.EstablishedDate}}</p>
+          <p class="mt-2 text-sm leading-7 text-[#5e6e81]">地域に根ざして積み上げた実績をもとに、安定した品質を提供します。</p>
+        </article>
+        <article class="smooth-fade rounded-2xl border border-[#dbe6ee] bg-white p-6 shadow-[0_14px_40px_rgba(26,61,95,0.08)]">
+          <div class="text-xs font-semibold tracking-[0.3em] text-[#1f7ca8]">BUSINESS SCALE</div>
+          <p class="mt-3 text-3xl font-bold text-[#223348]">{{len .Businesses}} 事業</p>
+          <p class="mt-2 text-sm leading-7 text-[#5e6e81]">現場力と提案力を活かし、ニーズに合わせた柔軟な対応を行います。</p>
+        </article>
+        <article class="smooth-fade rounded-2xl border border-[#dbe6ee] bg-white p-6 shadow-[0_14px_40px_rgba(26,61,95,0.08)]">
+          <div class="text-xs font-semibold tracking-[0.3em] text-[#1f7ca8]">CAPITAL</div>
+          <p class="mt-3 text-3xl font-bold text-[#223348]">{{.Company.Capital}}</p>
+          <p class="mt-2 text-sm leading-7 text-[#5e6e81]">継続的な事業投資により、確かな供給体制とサポート品質を維持します。</p>
+        </article>
+      </div>
+    </section>
+
+    {{end}}
+
+    <div class="overflow-hidden border-y border-[#dbe4eb] bg-white">
+      <div class="whitespace-nowrap py-5 text-center text-xl font-semibold tracking-[0.5em] text-[#213348]/80 md:text-3xl">
+        <span class="inline-block animate-[marquee_18s_linear_infinite] pr-12">{{.Company.CompanyName}}</span>
+      </div>
+    </div>
+
+    <section class="relative overflow-hidden bg-[#eaf4fb] py-16 md:py-24">
+      <div class="absolute inset-y-0 right-0 hidden w-1/3 bg-[radial-gradient(circle_at_center,rgba(87,195,232,0.18),transparent_55%)] lg:block"></div>
+      <div class="relative mx-auto grid max-w-7xl gap-12 px-4 md:px-8 lg:grid-cols-[18rem_minmax(0,1fr)]">
+        <div class="smooth-fade">
+          <div class="inline-flex items-center gap-3 rounded-full bg-white px-5 py-2 text-xs font-semibold tracking-[0.28em] text-[#1f7ca8] shadow-sm">
+            COMPANY
+          </div>
+          <h2 class="mt-6 text-3xl font-bold leading-tight text-[#223348] md:text-4xl">会社紹介</h2>
+        </div>
+        <div class="smooth-fade rounded-[2rem] bg-white p-8 shadow-[0_20px_60px_rgba(46,79,120,0.12)] md:p-12">
+          <div class="mb-4 text-xl font-semibold text-[#1f7ca8]">{{.Company.CompanyName}}</div>
+          <p class="text-[15px] leading-9 text-[#4b5b70] whitespace-pre-line md:text-base">
+            {{.Company.IntroText}}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="service" class="relative bg-[linear-gradient(180deg,#ffffff_0%,#f7fafc_100%)] py-20 md:py-28">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(87,195,232,0.12),transparent_22%),radial-gradient(circle_at_bottom_left,rgba(30,77,43,0.08),transparent_24%)]"></div>
+      <div class="relative mx-auto max-w-7xl px-4 md:px-8">
+        <div class="mb-14 text-center smooth-fade md:mb-20">
+          <p class="mb-3 text-xs font-semibold tracking-[0.35em] text-[#1f7ca8]">SERVICE</p>
+          <h2 class="text-3xl font-bold tracking-[0.04em] text-[#223348] md:text-4xl">事業内容</h2>
+        </div>
+        <div class="space-y-8 md:space-y-10">
+          {{range .Businesses}}
+          <article class="smooth-fade overflow-hidden rounded-[2rem] border border-[#dfe7ef] bg-white shadow-[0_18px_50px_rgba(33,55,93,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_70px_rgba(33,55,93,0.14)]">
+            <div class="grid lg:grid-cols-[22rem_minmax(0,1fr)]">
+              <div class="relative min-h-[18rem] bg-[#edf4f8]">
+                {{if .ImageURL}}
+                <img src="{{.ImageURL}}" alt="{{.Title}}" class="absolute inset-0 h-full w-full object-cover">
+                {{else}}
+                <div class="absolute inset-0 flex items-center justify-center text-[#7abdd7]">
+                  <i class="fa fa-picture-o text-6xl"></i>
+                </div>
+                {{end}}
+              </div>
+              <div class="p-8 md:p-10 lg:p-12">
+                <div class="mb-4 inline-flex rounded-full bg-[#eff7fb] px-4 py-1.5 text-xs font-semibold tracking-[0.25em] text-[#1f7ca8]">SERVICE CARD</div>
+                <h3 class="mb-5 text-2xl font-bold text-[#223348] md:text-3xl">{{.Title}}</h3>
+                <p class="text-[15px] leading-9 text-[#53657b] whitespace-pre-line md:text-base">{{.Description}}</p>
+              </div>
+            </div>
+          </article>
+          {{end}}
+        </div>
+      </div>
+    </section>
+
+    {{if .ShowcaseItems}}
+    <section id="showcase" class="bg-[#f3f7fb] py-20 md:py-28">
+      <div class="mx-auto max-w-7xl px-4 md:px-8">
+        <div class="mb-14 text-center smooth-fade">
+          <p class="mb-3 text-xs font-semibold tracking-[0.35em] text-[#1f7ca8]">SHOWCASE</p>
+          <h2 class="text-3xl font-bold text-[#223348] md:text-4xl">{{.Site.ShowcaseTitle}}</h2>
+        </div>
+        <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {{range .ShowcaseItems}}
+          <article class="relative smooth-fade overflow-hidden rounded-[2rem] border border-[#dfe7ef] bg-white shadow-[0_18px_50px_rgba(33,55,93,0.08)]">
+            <div class="aspect-[4/3] bg-white"><img src="{{.ImageURL}}" alt="{{.Title}}" loading="lazy" class="h-full w-full object-contain"></div>
+            <div class="p-6 md:p-8">
+              <h3 class="mb-4 text-xl font-bold text-[#223348] break-words">{{.Title}}</h3>
+              <p class="text-sm leading-8 text-[#53657b] whitespace-pre-line break-words">{{.Description}}</p>
+            </div>
+            {{if .DetailURL}}<a href="{{.DetailURL}}" class="absolute inset-0 rounded-[2rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1f7ca8]" aria-label="{{.Title}}"></a>{{end}}
+          </article>
+          {{end}}
+        </div>
+      </div>
+    </section>
+    {{end}}
+
+    <section id="company" class="relative overflow-hidden bg-[#223348] py-20 text-white md:py-28">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(87,195,232,0.18),transparent_20%),radial-gradient(circle_at_bottom_right,rgba(255,255,255,0.08),transparent_22%)]"></div>
+      <div class="relative mx-auto grid max-w-7xl gap-10 px-4 md:px-8 lg:grid-cols-[18rem_minmax(0,1fr)]">
+        <div class="smooth-fade">
+          <p class="mb-3 text-xs font-semibold tracking-[0.35em] text-[#8ad1f0]">COMPANY</p>
+          <h2 class="text-3xl font-bold md:text-4xl">会社概要</h2>
+        </div>
+        <div class="smooth-fade overflow-hidden rounded-[2rem] border border-white/10 bg-white/8 shadow-[0_24px_70px_rgba(0,0,0,0.18)] backdrop-blur-sm">
+          <table class="w-full text-sm md:text-base">
+            <tbody>
+              <tr class="border-b border-white/10">
+                <th class="w-40 bg-white/6 px-5 py-4 text-left font-semibold text-white/75">会社名</th>
+                <td class="px-5 py-4 text-white/88">{{.Company.CompanyName}}</td>
+              </tr>
+              <tr class="border-b border-white/10">
+                <th class="bg-white/6 px-5 py-4 text-left font-semibold text-white/75">所在地</th>
+                <td class="px-5 py-4 text-white/88 leading-8">
+                  〒{{.Company.PostalCode}} {{.Company.Address}}<br>
+                  TEL：<a href="tel:{{.Company.Phone}}" class="text-[#9fe2ff] hover:underline">{{.Company.Phone}}</a>
+                  <span class="ml-0 mt-1 block md:ml-3 md:inline">営業時間：{{.Company.BusinessHours}}</span>
+                </td>
+              </tr>
+              <tr class="border-b border-white/10">
+                <th class="bg-white/6 px-5 py-4 text-left font-semibold text-white/75">代表取締役</th>
+                <td class="px-5 py-4 text-white/88">{{.Company.Representative}}</td>
+              </tr>
+              <tr class="border-b border-white/10">
+                <th class="bg-white/6 px-5 py-4 text-left font-semibold text-white/75">設立日</th>
+                <td class="px-5 py-4 text-white/88">{{.Company.EstablishedDate}}</td>
+              </tr>
+              <tr class="border-b border-white/10">
+                <th class="bg-white/6 px-5 py-4 text-left font-semibold text-white/75">資本金</th>
+                <td class="px-5 py-4 text-white/88">{{.Company.Capital}}</td>
+              </tr>
+              <tr>
+                <th class="bg-white/6 px-5 py-4 text-left font-semibold text-white/75">事業内容</th>
+                <td class="px-5 py-4 text-white/88 whitespace-pre-line leading-8">{{.BusinessSummary}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="bg-[#f8f8f5] py-20 md:py-28">
+      <div class="mx-auto max-w-7xl px-4 md:px-8">
+        <div class="mb-14 text-center smooth-fade md:mb-16">
+          <p class="mb-3 text-xs font-semibold tracking-[0.35em] text-[#1f7ca8]">CONTACT</p>
+          <h2 class="text-3xl font-bold tracking-[0.04em] text-[#223348] md:text-4xl">お問い合わせ</h2>
+        </div>
+        <div class="grid gap-8 lg:grid-cols-[20rem_minmax(0,1fr)]">
+          <aside class="smooth-fade rounded-[2rem] bg-[linear-gradient(180deg,#1f7ca8_0%,#143c52_100%)] p-8 text-white shadow-[0_22px_70px_rgba(31,124,168,0.24)]">
+            <div class="text-xs font-semibold tracking-[0.32em] text-white/65">GET IN TOUCH</div>
+            <h3 class="mt-5 text-3xl font-bold leading-tight">お気軽に<br>お問い合わせください</h3>
+            <p class="mt-6 text-sm leading-8 text-white/78">フォーム送信後、担当者より順次ご連絡いたします。お急ぎの場合はお電話でも承ります。</p>
+            <div class="mt-10 space-y-4">
+              <div class="rounded-2xl border border-white/12 bg-white/10 p-4">
+                <div class="text-xs tracking-[0.25em] text-white/60">TEL</div>
+                <div class="mt-2 text-lg font-semibold">{{.Company.Phone}}</div>
+              </div>
+              <div class="rounded-2xl border border-white/12 bg-white/10 p-4">
+                <div class="text-xs tracking-[0.25em] text-white/60">ADDRESS</div>
+                <div class="mt-2 text-sm leading-7 text-white/82">〒{{.Company.PostalCode}} {{.Company.Address}}</div>
+              </div>
+            </div>
+          </aside>
+          <div class="smooth-fade rounded-[2rem] border border-[#e2e8ef] bg-white p-6 shadow-[0_22px_70px_rgba(33,55,93,0.08)] md:p-10">
+            <p class="mb-8 text-sm leading-8 text-[#5b6a7c] md:text-base">
+              以下フォームよりお気軽にお問い合わせください。<br>
+              お問い合わせ内容の確認後、担当者よりご連絡させていただきます。
+            </p>
+            {{if .ContactError}}
+            <div class="mb-6 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{.ContactError}}</div>
+            {{end}}
+            {{if .ContactMessage}}
+            <div class="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{{.ContactMessage}}</div>
+            {{end}}
+            <form method="post" action="/contact" class="space-y-4">
+              <input type="hidden" name="captcha_id" id="contact_captcha_id" value="{{.ContactCaptchaID}}">
+              <div class="overflow-hidden rounded-[1.5rem] border border-[#e3e8ef]">
+                <table class="w-full text-sm md:text-base">
+                  <tbody>
+                    <tr class="border-b border-[#e8edf3]">
+                      <th class="block w-full bg-[#f7fafc] px-5 py-4 text-left font-semibold text-[#33445a] md:table-cell md:w-52">お名前<span class="text-red-500">※</span></th>
+                      <td class="block px-5 py-4 md:table-cell">
+                        <input name="name" type="text" required placeholder="例) 田中太郎" class="w-full rounded-xl border border-[#d7e0ea] px-4 py-3 text-sm text-[#33445a] outline-none transition focus:border-[#57c3e8]">
+                      </td>
+                    </tr>
+                    <tr class="border-b border-[#e8edf3]">
+                      <th class="block bg-[#f7fafc] px-5 py-4 text-left font-semibold text-[#33445a] md:table-cell">お名前(カタカナ)<span class="text-red-500">※</span></th>
+                      <td class="block px-5 py-4 md:table-cell">
+                        <input name="kana" type="text" required placeholder="例) タナカ タロウ" class="w-full rounded-xl border border-[#d7e0ea] px-4 py-3 text-sm text-[#33445a] outline-none transition focus:border-[#57c3e8]">
+                      </td>
+                    </tr>
+                    <tr class="border-b border-[#e8edf3]">
+                      <th class="block bg-[#f7fafc] px-5 py-4 text-left font-semibold text-[#33445a] md:table-cell">メールアドレス<span class="text-red-500">※</span></th>
+                      <td class="block px-5 py-4 md:table-cell">
+                        <input name="email" type="email" required placeholder="例) info@example.com" class="w-full rounded-xl border border-[#d7e0ea] px-4 py-3 text-sm text-[#33445a] outline-none transition focus:border-[#57c3e8]">
+                      </td>
+                    </tr>
+                    <tr class="border-b border-[#e8edf3]">
+                      <th class="block bg-[#f7fafc] px-5 py-4 text-left font-semibold text-[#33445a] md:table-cell">電話番号<span class="text-red-500">※</span></th>
+                      <td class="block px-5 py-4 md:table-cell">
+                        <input name="tel" type="tel" required placeholder="例) 080-1234-5678" class="w-full rounded-xl border border-[#d7e0ea] px-4 py-3 text-sm text-[#33445a] outline-none transition focus:border-[#57c3e8]">
+                      </td>
+                    </tr>
+                    <tr class="border-b border-[#e8edf3]">
+                      <th class="block bg-[#f7fafc] px-5 py-4 text-left font-semibold text-[#33445a] md:table-cell">お問い合わせ内容<span class="text-red-500">※</span></th>
+                      <td class="block px-5 py-4 md:table-cell">
+                        <textarea name="message" rows="8" required class="w-full rounded-xl border border-[#d7e0ea] px-4 py-3 text-sm leading-8 text-[#33445a] outline-none transition focus:border-[#57c3e8]"></textarea>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th class="block bg-[#f7fafc] px-5 py-4 text-left font-semibold text-[#33445a] md:table-cell">画像認証<span class="text-red-500">※</span></th>
+                      <td class="block px-5 py-4 md:table-cell">
+                        <div class="flex flex-col gap-4 lg:flex-row lg:items-center">
+                          <div class="overflow-hidden rounded-xl border border-[#d7e0ea] bg-[#f5f7fa]" id="contact_captcha_wrap" title="デモ用認証画像">
+                            <img id="contact_captcha_img" src="/static/images/captcha.svg" alt="验证码" width="170" height="56" class="block">
+                          </div>
+                          <div class="w-full">
+                            <input name="captcha" type="text" required placeholder="画像に表示されている文字を入力してください。" class="w-full rounded-xl border border-[#d7e0ea] px-4 py-3 text-sm text-[#33445a] outline-none transition focus:border-[#57c3e8]">
+                            <p class="mt-2 text-xs text-[#91a0b2]">デモ用です。DEMO と入力してください。</p>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="pt-4 text-center">
+                <button type="submit" class="inline-flex min-w-[15rem] items-center justify-center rounded-full bg-[#1f4f2f] px-10 py-4 text-sm font-semibold tracking-[0.28em] text-white shadow-lg transition hover:bg-[#183e25]">
+                  確認画面へ
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#18222e] text-sm text-[#9facbc]">
+    <div class="mx-auto max-w-7xl px-4 py-12 md:px-8">
+      <div class="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+        <div>
+          <p class="mb-3 text-lg font-bold text-white">{{.Company.CompanyName}}</p>
+          <p class="leading-8">
+            〒{{.Company.PostalCode}} {{.Company.Address}}<br>
+            TEL：{{.Company.Phone}}
+          </p>
+        </div>
+        <div class="text-left md:text-right">
+          <p class="mb-2"><span>デモサイト・個人情報は収集しません</span></p>
+          <p class="text-xs">Copyright © {{.Company.CompanyName}} All Rights Reserved.</p>
+        </div>
+      </div>
+      <p class="mt-10 border-t border-white/10 pt-8 text-center text-xs text-[#6f7f91]">
+        {{.Company.CompanyName}}
+      </p>
+    </div>
+  </footer>
+
+  {{template "index-body-scripts" .}}
+
+</body>
+</html>
+{{end}}

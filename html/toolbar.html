@@ -1,0 +1,5 @@
+{{define "preview-toolbar"}}
+{{if not .Embedded}}<div class="preview-toolbar"><a href="/">← 模板列表</a><span>正在预览 · 模板 {{.TemplateID}}</span><nav aria-label="切换模板"><a href="/preview/1" {{if eq .TemplateID "1"}}aria-current="page"{{end}}>01 经典企业</a><a href="/preview/2" {{if eq .TemplateID "2"}}aria-current="page"{{end}}>02 清新现代</a></nav></div>{{end}}
+<style>.preview-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px;background:#172b28;color:#fff;font:13px/1.5 system-ui,sans-serif}.preview-toolbar a{color:inherit;text-decoration:none}.preview-toolbar nav{display:flex;gap:16px}.preview-toolbar [aria-current]{color:#bcf39b}.preview-toolbar+header{top:0}@media(max-width:600px){.preview-toolbar{padding:12px;flex-wrap:wrap}.preview-toolbar>span{display:none}}.smooth-fade{opacity:1!important;transform:none!important}</style>
+<script>document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('form').forEach(form=>{form.addEventListener('submit',event=>{event.preventDefault();alert('这是模板演示，内容未发送或保存。');});});});</script>
+{{end}}

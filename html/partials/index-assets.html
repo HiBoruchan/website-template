@@ -1,0 +1,106 @@
+{{define "index-head-assets"}}
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            mori: {
+              green: '#1e4d2b',
+              'green-light': '#2d6a3e',
+              muted: '#f5f7f4',
+              line: '#e0e6dc',
+            },
+          },
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .smooth-fade {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.55s ease, transform 0.55s ease;
+      }
+      .smooth-fade.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .glass-card {
+        @apply border border-white/20 bg-white/10 backdrop-blur-md shadow-[0_16px_40px_rgba(8,22,30,0.2)];
+      }
+      .gradient-border {
+        position: relative;
+      }
+      .gradient-border::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(135deg, rgba(87,195,232,0.55), rgba(255,255,255,0.35), rgba(117,224,179,0.5));
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+      }
+      .floating {
+        animation: floatY 6s ease-in-out infinite;
+      }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    body {
+      font-family: "Noto Sans JP", Hiragino Sans, "Yu Gothic", Meiryo, sans-serif;
+    }
+  </style>
+{{end}}
+
+{{define "index-body-scripts"}}
+  <script>
+    const fadeEls = document.querySelectorAll('.smooth-fade');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(el => {
+        if (el.isIntersecting) el.target.classList.add('show');
+      });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(item => observer.observe(item));
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const id = this.getAttribute('href');
+        const target = id && id !== '#' ? document.querySelector(id) : null;
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    const btn = document.getElementById('nav-toggle');
+    const panel = document.getElementById('mobile-nav');
+    if (btn && panel) {
+      btn.addEventListener('click', () => {
+        panel.classList.toggle('hidden');
+        btn.classList.toggle('bg-[#f3f7fb]');
+      });
+      panel.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => panel.classList.add('hidden'));
+      });
+    }
+  </script>
+{{end}}

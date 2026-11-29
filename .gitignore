@@ -1,0 +1,5 @@
+/output/
+/.playwright-cli/
+/website-template
+.DS_Store
+.vscode/

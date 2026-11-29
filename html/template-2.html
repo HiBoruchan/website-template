@@ -1,0 +1,218 @@
+{{define "index"}}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<link rel="icon" href="/static/images/slz-logo.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{.Site.MetaTitle}}</title>
+  <meta name="description" content="{{.Site.MetaDescription}}">
+  <meta name="keywords" content="{{.Site.Keywords}}">
+  {{template "index-head-assets" .}}
+</head>
+<body class="tpl-two text-ocean-ink antialiased">
+  {{template "preview-toolbar" .}}
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-[#0f2137]/88 text-white backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-8">
+      <a href="#top" class="flex items-center gap-3">
+        {{if .Site.LogoURL}}
+        <img src="{{.Site.LogoURL}}" alt="{{.Site.SiteName}}" class="h-10 w-auto object-contain">
+        {{end}}
+        <span class="font-display text-lg font-semibold tracking-[0.08em] md:text-xl">{{.Site.SiteName}}</span>
+      </a>
+      <nav class="hidden items-center gap-8 text-sm font-medium text-white/78 md:flex">
+        <a href="#top" class="transition hover:text-white">ホーム</a>
+        <a href="#service" class="transition hover:text-white">事業内容</a>
+        {{if .ShowcaseItems}}<a href="#showcase" class="transition hover:text-white">製品・事例紹介</a>{{end}}
+        <a href="#company" class="transition hover:text-white">会社概要</a>
+        <a href="#contact" class="transition hover:text-white">お問い合わせ</a>
+      </nav>
+      <button id="nav-toggle" type="button" class="rounded-full border border-white/20 p-2 md:hidden" aria-label="メニュー" aria-expanded="false" aria-controls="mobile-nav">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+    <div id="mobile-nav" class="hidden border-t border-white/10 bg-[#0f2137] md:hidden">
+      <nav class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 text-sm text-white/78">
+        <a href="#top">ホーム</a>
+        <a href="#service">事業内容</a>
+        {{if .ShowcaseItems}}<a href="#showcase">製品・事例紹介</a>{{end}}
+        <a href="#company">会社概要</a>
+        <a href="#contact">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="t2-hero">
+      {{if .Site.HeroBackgroundURL}}<img class="t2-hero-photo" src="{{.Site.HeroBackgroundURL}}" alt="">{{else}}<div class="t2-hero-art" aria-hidden="true"><span></span><span></span><span></span></div>{{end}}
+      <div class="t2-hero-copy">
+        <p class="t2-eyebrow">{{.Site.HeroSubtitle}}</p>
+        <h1>{{.Site.HeroTitle}}</h1>
+        <p class="t2-hero-description">{{.Site.MetaDescription}}</p>
+        <a class="t2-button" href="#contact">{{.Site.ContactButtonText}} <span aria-hidden="true">↗</span></a>
+      </div>
+      <a class="t2-scroll" href="#service">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="t2-intro bg-white py-16 md:py-24">
+      <div class="mx-auto grid max-w-7xl gap-10 px-4 md:px-8 lg:grid-cols-[17rem_minmax(0,1fr)]">
+        <div class="reveal-up">
+          <p class="font-display text-sm font-semibold tracking-[0.4em] text-[#1684a8]">COMPANY</p>
+          <h2 class="mt-4 text-3xl font-bold md:text-4xl">{{.Company.CompanyName}}</h2>
+        </div>
+        <div class="reveal-up rounded-[2rem] border border-ocean-line bg-ocean-mist p-8 shadow-panel md:p-12">
+          <p class="text-[15px] leading-9 text-[#38506d] whitespace-pre-line md:text-base">{{.Company.IntroText}}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="service" class="t2-services bg-[linear-gradient(180deg,#f3f8fd_0%,#ffffff_100%)] py-20 md:py-24">
+      <div class="mx-auto max-w-7xl px-4 md:px-8">
+        <div class="reveal-up mb-12 text-center md:mb-16">
+          <p class="font-display text-sm font-semibold tracking-[0.4em] text-[#1684a8]">SERVICE</p>
+          <h2 class="mt-4 text-3xl font-bold md:text-4xl">事業内容</h2>
+        </div>
+        <div class="grid gap-6 md:gap-8 lg:grid-cols-3">
+          {{range .Businesses}}
+          <article class="reveal-up overflow-hidden rounded-[2rem] border border-ocean-line bg-white shadow-panel">
+            <div class="relative h-56 bg-[linear-gradient(135deg,#dbeafe_0%,#f7fbff_100%)]">
+              {{if .ImageURL}}
+              <img src="{{.ImageURL}}" alt="{{.Title}}" class="absolute inset-0 h-full w-full object-cover">
+              {{else}}
+              <div class="absolute inset-0 flex items-center justify-center text-[#5caeff]">
+                <i class="fa fa-picture-o text-6xl"></i>
+              </div>
+              {{end}}
+            </div>
+            <div class="p-7">
+              <h3 class="text-xl font-bold text-[#10243c]">{{.Title}}</h3>
+              <p class="mt-4 text-sm leading-8 text-[#54708e] whitespace-pre-line">{{.Description}}</p>
+            </div>
+          </article>
+          {{end}}
+        </div>
+      </div>
+    </section>
+
+    {{if .ShowcaseItems}}
+    <section id="showcase" class="t2-showcase">
+      <div class="t2-section-heading"><p class="t2-eyebrow">OUR WORK</p><h2>{{.Site.ShowcaseTitle}}</h2></div>
+      <div class="t2-showcase-grid">{{range .ShowcaseItems}}
+        <article>{{if .ImageURL}}<img src="{{.ImageURL}}" alt="{{.Title}}" loading="lazy">{{end}}
+          <h3>{{if .DetailURL}}<a href="{{.DetailURL}}">{{.Title}} <span aria-hidden="true">↗</span></a>{{else}}{{.Title}}{{end}}</h3><p>{{.Description}}</p>
+        </article>{{end}}</div>
+    </section>
+    {{end}}
+
+    <section id="company" class="bg-[#10243c] py-20 text-white md:py-24">
+      <div class="mx-auto grid max-w-7xl gap-10 px-4 md:px-8 lg:grid-cols-[17rem_minmax(0,1fr)]">
+        <div class="reveal-up">
+          <p class="font-display text-sm font-semibold tracking-[0.4em] text-[#7fc5ff]">ABOUT US</p>
+          <h2 class="mt-4 text-3xl font-bold md:text-4xl">会社概要</h2>
+        </div>
+        <div class="reveal-up overflow-hidden rounded-[2rem] border border-white/10 bg-white/6 shadow-panel">
+          <table class="w-full text-sm md:text-base">
+            <tbody>
+              <tr class="border-b border-white/10">
+                <th class="w-40 bg-white/5 px-5 py-4 text-left font-semibold text-white/62">会社名</th>
+                <td class="px-5 py-4 text-white/90">{{.Company.CompanyName}}</td>
+              </tr>
+              <tr class="border-b border-white/10">
+                <th class="bg-white/5 px-5 py-4 text-left font-semibold text-white/62">所在地</th>
+                <td class="px-5 py-4 leading-8 text-white/90">〒{{.Company.PostalCode}} {{.Company.Address}}<br>TEL：{{.Company.Phone}}<br>営業時間：{{.Company.BusinessHours}}</td>
+              </tr>
+              <tr class="border-b border-white/10">
+                <th class="bg-white/5 px-5 py-4 text-left font-semibold text-white/62">代表取締役</th>
+                <td class="px-5 py-4 text-white/90">{{.Company.Representative}}</td>
+              </tr>
+              <tr class="border-b border-white/10">
+                <th class="bg-white/5 px-5 py-4 text-left font-semibold text-white/62">設立日</th>
+                <td class="px-5 py-4 text-white/90">{{.Company.EstablishedDate}}</td>
+              </tr>
+              <tr class="border-b border-white/10">
+                <th class="bg-white/5 px-5 py-4 text-left font-semibold text-white/62">資本金</th>
+                <td class="px-5 py-4 text-white/90">{{.Company.Capital}}</td>
+              </tr>
+              <tr>
+                <th class="bg-white/5 px-5 py-4 text-left font-semibold text-white/62">事業内容</th>
+                <td class="px-5 py-4 whitespace-pre-line leading-8 text-white/90">{{.BusinessSummary}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="bg-white py-20 md:py-24">
+      <div class="mx-auto max-w-7xl px-4 md:px-8">
+        <div class="reveal-up mb-12 text-center md:mb-16">
+          <p class="font-display text-sm font-semibold tracking-[0.4em] text-[#1684a8]">CONTACT</p>
+          <h2 class="mt-4 text-3xl font-bold md:text-4xl">お問い合わせ</h2>
+        </div>
+        <div class="grid gap-8 lg:grid-cols-[19rem_minmax(0,1fr)]">
+          <aside class="reveal-up rounded-[2rem] bg-[linear-gradient(180deg,#1684a8_0%,#10243c_100%)] p-8 text-white shadow-panel">
+            <div class="text-xs tracking-[0.3em] text-white/58">CONTACTS</div>
+            <h3 class="mt-5 text-3xl font-bold leading-tight">お気軽に<br>ご相談ください</h3>
+            <p class="mt-6 text-sm leading-8 text-white/78">お問い合わせ内容を確認後、担当者より順次ご連絡いたします。</p>
+            <div class="mt-10 space-y-4 text-sm leading-7 text-white/84">
+              <div>〒{{.Company.PostalCode}} {{.Company.Address}}</div>
+              <div>TEL：{{.Company.Phone}}</div>
+              <div>営業時間：{{.Company.BusinessHours}}</div>
+            </div>
+          </aside>
+
+          <div class="reveal-up rounded-[2rem] border border-ocean-line bg-[#fbfdff] p-6 shadow-panel md:p-10">
+            {{if .ContactError}}
+            <div class="mb-6 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{.ContactError}}</div>
+            {{end}}
+            {{if .ContactMessage}}
+            <div class="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{{.ContactMessage}}</div>
+            {{end}}
+
+            <form method="post" action="/contact" class="space-y-4">
+              <input type="hidden" name="captcha_id" id="contact_captcha_id" value="{{.ContactCaptchaID}}">
+              <div class="grid gap-4 md:grid-cols-2">
+                <input name="name" type="text" required aria-label="お名前" placeholder="お名前" class="w-full rounded-2xl border border-ocean-line bg-white px-4 py-3 text-sm outline-none transition focus:border-[#55b7ff]">
+                <input name="kana" type="text" required aria-label="お名前(カタカナ)" placeholder="お名前(カタカナ)" class="w-full rounded-2xl border border-ocean-line bg-white px-4 py-3 text-sm outline-none transition focus:border-[#55b7ff]">
+                <input name="email" type="email" required aria-label="メールアドレス" placeholder="メールアドレス" class="w-full rounded-2xl border border-ocean-line bg-white px-4 py-3 text-sm outline-none transition focus:border-[#55b7ff] md:col-span-2">
+                <input name="tel" type="tel" required aria-label="電話番号" placeholder="電話番号" class="w-full rounded-2xl border border-ocean-line bg-white px-4 py-3 text-sm outline-none transition focus:border-[#55b7ff] md:col-span-2">
+                <textarea name="message" rows="7" required aria-label="お問い合わせ内容" placeholder="お問い合わせ内容" class="w-full rounded-2xl border border-ocean-line bg-white px-4 py-3 text-sm leading-8 outline-none transition focus:border-[#55b7ff] md:col-span-2"></textarea>
+                <div class="md:col-span-2">
+                  <div class="flex flex-col gap-4 lg:flex-row lg:items-center">
+                    <div class="overflow-hidden rounded-2xl border border-ocean-line bg-white" id="contact_captcha_wrap" title="デモ用認証画像">
+                      <img id="contact_captcha_img" src="/static/images/captcha.svg" alt="認証画像" width="170" height="56" class="block">
+                    </div>
+                    <div class="w-full">
+                      <input name="captcha" type="text" required aria-label="画像に表示されている文字を入力してください" placeholder="画像に表示されている文字を入力してください" class="w-full rounded-2xl border border-ocean-line bg-white px-4 py-3 text-sm outline-none transition focus:border-[#55b7ff]">
+                      <p class="mt-2 text-xs text-[#7a92ad]">デモ用です。DEMO と入力してください。</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="pt-2">
+                <button type="submit" class="inline-flex min-w-[14rem] items-center justify-center rounded-full bg-[#1684a8] px-8 py-4 text-sm font-bold tracking-[0.18em] text-white transition hover:bg-[#154ab0]">
+                  送信する
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#0c192a] text-sm text-white/64">
+    <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 md:flex-row md:items-end md:justify-between md:px-8">
+      <div>
+        <p class="font-display text-lg font-semibold text-white">{{.Company.CompanyName}}</p>
+        <p class="mt-3 leading-8">〒{{.Company.PostalCode}} {{.Company.Address}}<br>TEL：{{.Company.Phone}}</p>
+      </div>
+      <p class="text-xs">Copyright © {{.Company.CompanyName}} All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  {{template "index-body-scripts" .}}
+
+</body>
+</html>
+{{end}}

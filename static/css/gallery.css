@@ -64,9 +64,6 @@
   .studio-grid { grid-template-columns: 1fr; }
 }
 
-.pricing table { width: 100%; border-collapse: collapse; }
-.pricing caption { text-align: left; font-size: 22px; font-weight: 650; margin-bottom: 12px; }
-.pricing th, .pricing td { text-align: left; padding: 12px 8px; border-bottom: 1px solid #dfe4db; }
 .admin-intro { margin-top: 20px; }
 .studio-actions { display: flex; flex-wrap: wrap; gap: 18px; }
 .demo-editor label { display: grid; gap: 6px; margin: 16px 0; }
@@ -90,7 +87,6 @@
 @media (max-width: 640px) {
   .studio-nav { flex-wrap: wrap; }
   .pricing { padding: 14px; }
-  .pricing th, .pricing td { font-size: 13px; padding: 10px 4px; }
 }
 
 .case-screenshot {
@@ -122,4 +118,8 @@
   color: white;
 }
 .pricing h2 { margin-bottom: 16px; }
-.pricing td { vertical-align: top; overflow-wrap: anywhere; }
+
+.pricing-option { background: #f8f9f5; }
+.pricing-option h3 { margin: 0; }
+.pricing-option dt { font-weight: 650; margin-top: 14px; }
+.pricing-option dd { margin: 4px 0 0; line-height: 1.7; }

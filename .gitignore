@@ -1,4 +1,6 @@
 /output/
+.website-template.pid
+.log
 /.playwright-cli/
 /website-template
 .DS_Store

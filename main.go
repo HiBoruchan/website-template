@@ -9,6 +9,7 @@ import (
 	"io/fs"
 	"log"
 	"net/http"
+	"os"
 	"time"
 )
 
@@ -37,8 +38,14 @@ func demoData() map[string]any {
 	}
 }
 
+type studioPage struct {
+	Page, Title, WeChatID string
+	HasQRCode             bool
+	Templates             []TemplateInfo
+}
+
 func newHandler() (http.Handler, error) {
-	gallery, err := template.ParseFS(assets, "html/gallery.html")
+	gallery, err := template.ParseFS(assets, "html/gallery.html", "html/admin-demo.html")
 	if err != nil {
 		return nil, err
 	}
@@ -67,6 +74,29 @@ func newHandler() (http.Handler, error) {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		_, _ = w.Write(b.Bytes())
 	}
+	wechatID := os.Getenv("SLZ_WECHAT_ID")
+	if wechatID == "" {
+		wechatID = "myboyee"
+	}
+	_, qrErr := fs.Stat(assets, "static/images/wechat-qr.png")
+	renderStudio := func(w http.ResponseWriter, page, title string) {
+		render(w, gallery, "gallery.html", studioPage{
+			Page: page, Title: title, Templates: catalog,
+			WeChatID: wechatID, HasQRCode: qrErr == nil,
+		})
+	}
+	mux.HandleFunc("GET /cases", func(w http.ResponseWriter, r *http.Request) {
+		renderStudio(w, "cases", "客户案例")
+	})
+	mux.HandleFunc("GET /templates", func(w http.ResponseWriter, r *http.Request) {
+		renderStudio(w, "templates", "风格选择")
+	})
+	mux.HandleFunc("GET /admin-demo", func(w http.ResponseWriter, r *http.Request) {
+		render(w, gallery, "admin-demo.html", nil)
+	})
+	mux.HandleFunc("GET /contact", func(w http.ResponseWriter, r *http.Request) {
+		renderStudio(w, "contact", "联系我们")
+	})
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
 		if id := r.URL.Query().Get("tpl_no"); id != "" {
 			if previews[id] == nil {
@@ -76,7 +106,7 @@ func newHandler() (http.Handler, error) {
 			http.Redirect(w, r, "/preview/"+id, http.StatusFound)
 			return
 		}
-		render(w, gallery, "gallery.html", catalog)
+		renderStudio(w, "home", "收费标准")
 	})
 	mux.HandleFunc("GET /preview/{id}", func(w http.ResponseWriter, r *http.Request) {
 		id := r.PathValue("id")

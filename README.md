@@ -41,3 +41,7 @@ go test ./...
 go vet ./...
 go build -o /tmp/website-template main.go
 ```
+
+首页 `/` 展示收费标准，`/templates` 展示模板列表，`/contact` 展示微信联系方式。
+
+`/admin-demo` 提供内容编辑和即时预览。启动前可用环境变量 `SLZ_WECHAT_ID` 填写公开微信号。将工作室微信二维码保存为 `static/images/wechat-qr.png`，重新启动后会显示在联系页。

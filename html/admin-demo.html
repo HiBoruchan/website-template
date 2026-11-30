@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>后台演示 · SLZ Web Studio</title>
+  <link rel="icon" href="/static/images/slz-logo.png" type="image/png">
+  <script src="/static/js/admin-demo.js" defer></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; color: #364152; background: linear-gradient(180deg, #f7f8fc 0%, #f3f5fb 100%); }
+    .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+    .sidebar { background: rgba(255,255,255,.9); border-right: 1px solid #e4e8f1; padding: 22px 20px 28px; }
+    .brand { font-size: 18px; font-weight: 700; margin-bottom: 24px; color: #3b4655; }
+    .nav { display: grid; gap: 6px; }
+    .nav-group { margin-top: 24px; }
+    .group-title { color: #a0acc0; font-size: 13px; margin: 0 0 10px; padding: 0 14px; }
+    .nav a { padding: 14px; border-radius: 10px; color: #49576d; text-decoration: none; }
+    .nav a.active, .nav a:hover { background: #dce8fb; color: #156ff7; font-weight: 700; }
+    .main { padding: 18px 28px 28px; }
+    .topbar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,.92); border: 1px solid #e4e8f1; border-radius: 14px; box-shadow: 0 10px 30px rgba(33,49,89,.08); padding: 0 18px; margin-bottom: 24px; }
+    .topbar a { color: #156ff7; text-decoration: none; }
+    .panel { max-width: 980px; background: #fff; border: 1px solid #e4e8f1; border-radius: 14px; box-shadow: 0 10px 30px rgba(33,49,89,.08); padding: 28px; }
+    h1 { margin: 0 0 10px; font-size: 30px; }
+    .desc { margin: 0 0 20px; color: #7182a0; line-height: 1.8; }
+    .alert { border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; font-size: 14px; }
+    .alert-error { background: #fff4f4; border: 1px solid #f4b4b4; color: #be3737; }
+    .alert-success { background: #f2fff6; border: 1px solid #abdcb8; color: #2d7e51; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { display: block; margin: 0 0 8px; color: #5f6f87; font-size: 14px; }
+    .field input, .field textarea { width: 100%; border: 1px solid #cfdae8; border-radius: 9px; padding: 12px 13px; font-size: 14px; }
+    .field textarea { min-height: 110px; resize: vertical; }
+    .preview { margin-top: 10px; padding: 14px; border: 1px dashed #cad3e2; border-radius: 12px; background: #fbfcfe; }
+    .preview img { max-width: 240px; max-height: 90px; display: block; }
+    .actions { margin-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .hint { color: #9aa8bf; font-size: 13px; }
+    button { border: 1px solid #156ff7; background: #156ff7; color: #fff; padding: 12px 18px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } .sidebar { border-right: 0; border-bottom: 1px solid #e4e8f1; } }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .main { padding: 14px; } }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">网站管理中心</div>
+      <nav class="nav" aria-label="后台演示导航">
+        <a href="#site" class="active">网站信息</a>
+        <a href="#company">公司信息</a>
+        <a href="#business">业务展示</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <span>当前用户：演示账号</span>
+        <div><a href="/preview/1">查看模板</a> ｜ <a href="/">返回工作室</a></div>
+      </header>
+      <section class="panel">
+        <h1>网站内容管理</h1>
+        <p class="desc">修改示例内容并点击「更新预览」。更改只在当前页面生效。</p>
+        <form id="demo-editor">
+          <h2 id="site">网站信息</h2>
+          <div class="grid">
+            <div class="field"><label for="site-name">网站名称</label><input id="site-name" name="siteName" value="青葉商事株式会社" required maxlength="80"></div>
+            <div class="field"><label for="hero-title">首页主视觉标题</label><input id="hero-title" name="heroTitle" value="信頼をつなぎ、未来をひらく。" required maxlength="120"></div>
+          </div>
+          <h2 id="company">公司信息</h2>
+          <div class="field"><label for="intro">公司介绍</label><textarea id="intro" name="intro" required maxlength="500">我们为客户提供贸易、流通与业务支持服务。</textarea></div>
+          <h2 id="business">业务展示</h2>
+          <div class="field"><label for="service">业务名称</label><input id="service" name="service" value="贸易与流通服务" required maxlength="120"></div>
+          <div class="actions"><button type="submit">更新预览</button><span class="hint" id="demo-status" role="status"></span></div>
+        </form>
+        <section class="preview" aria-labelledby="demo-preview-title">
+          <h2 id="demo-preview-title">网站内容预览</h2>
+          <h3 data-preview="siteName">青葉商事株式会社</h3>
+          <p data-preview="heroTitle">信頼をつなぎ、未来をひらく。</p>
+          <p data-preview="intro">我们为客户提供贸易、流通与业务支持服务。</p>
+          <h3>业务介绍</h3>
+          <p data-preview="service">贸易与流通服务</p>
+        </section>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

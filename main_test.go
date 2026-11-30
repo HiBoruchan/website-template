@@ -16,7 +16,7 @@ func TestShowcaseRoutes(t *testing.T) {
 		status  int
 		content string
 	}{
-		{"/", 200, "/preview/1"}, {"/preview/1", 200, "COMPANY SNAPSHOT"},
+		{"/", 200, "日本企业官网制作"}, {"/templates", 200, "/preview/1"}, {"/contact", 200, "联系工作室"}, {"/preview/1", 200, "COMPANY SNAPSHOT"},
 		{"/preview/2", 200, "t2-hero"}, {"/?tpl_no=2", 302, ""},
 		{"/preview/3", 404, ""}, {"/missing", 404, ""},
 		{"/static/css/tpl02-refresh.css", 200, "t2-hero"},
